@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臨床薬剤師研修プログラム（ふぁ〜むD研修）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@400;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --moss:#3f5a3a;
+    --moss-deep:#2f4530;
+    --moss-soft:#6f8f5c;
+    --sage-bg:#eef3e4;
+    --cream:#faf6ea;
+    --paper:#fffdf6;
+    --wood:#8a6a4a;
+    --terracotta:#c9784a;
+    --terracotta-deep:#b6633a;
+    --sky-bg:#e8f2f7;
+    --gold:#e0ab55;
+    --text:#3a3a30;
+    --text-soft:#615e4d;
+    --line:#e3dcc4;
+    --radius:20px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"Zen Maru Gothic","Hiragino Sans","Noto Sans JP",sans-serif;
+    color:var(--text);
+    background:var(--cream);
+    line-height:1.9;
+    position:relative;
+  }
+  /* soft paper grain overlay for warmth */
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:9000;
+    opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.92  0 0 0 0.02 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+  img{display:block;max-width:100%;}
+  svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  section{padding:92px 0;position:relative;}
+  h1,h2,h3{font-family:"Kaisei Decol",serif;}
+  h2.section-title{
+    font-size:2rem;
+    text-align:center;
+    margin:0 0 12px;
+    color:var(--moss);
+    letter-spacing:.04em;
+    font-weight:700;
+  }
+  .section-lead{
+    text-align:center;
+    color:var(--text-soft);
+    max-width:640px;
+    margin:0 auto 50px;
+    font-size:.98rem;
+  }
+  .eyebrow{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    text-align:center;
+    font-size:.76rem;
+    letter-spacing:.3em;
+    color:var(--terracotta);
+    font-weight:700;
+    margin-bottom:14px;
+  }
+  .eyebrow::before,.eyebrow::after{
+    content:"";width:22px;height:1px;background:var(--terracotta);opacity:.5;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,246,234,.94);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 24px;
+  }
+  .nav .logo{
+    font-weight:700;color:var(--moss);font-size:1.05rem;
+    display:flex;align-items:center;gap:10px;
+    font-family:"Kaisei Decol",serif;
+    white-space:nowrap;flex-shrink:0;
+  }
+  .nav .logo .badge{
+    width:42px;height:42px;border-radius:50%;overflow:hidden;flex-shrink:0;
+    border:2px solid var(--paper);box-shadow:0 0 0 2px var(--moss-soft);
+  }
+  @media(max-width:520px){
+    .nav .logo{font-size:.9rem;gap:7px;}
+    .nav .logo .badge{width:34px;height:34px;}
+    .nav-cta{padding:8px 14px;font-size:.76rem;}
+  }
+  .nav .logo .badge img{width:100%;height:100%;object-fit:cover;}
+  .nav ul{
+    list-style:none;display:flex;gap:6px;margin:0;padding:0;
+    font-size:.85rem;flex-wrap:wrap;
+  }
+  .nav a.navlink{
+    text-decoration:none;color:var(--text-soft);white-space:nowrap;
+    padding:8px 14px;border-radius:999px;transition:background .15s ease,color .15s ease;
+  }
+  .nav a.navlink:hover{color:var(--moss);background:var(--sage-bg);}
+  .nav-cta{
+    background:var(--terracotta);color:#fff;padding:9px 20px;border-radius:999px;
+    font-size:.82rem;text-decoration:none;white-space:nowrap;font-weight:700;
+    box-shadow:0 4px 10px rgba(201,120,74,.35);
+  }
+  @media (max-width:900px){
+    .nav ul{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:0;
+    background:#cfe3ea;
+  }
+  .hero-photo{
+    position:relative;
+    width:100%;
+    min-height:360px;
+    aspect-ratio:16/8.2;
+    background-image:url("assets/terakoya.jpg");
+    background-size:cover;
+    background-position:center 60%;
+  }
+  @media(min-width:900px){ .hero-photo{min-height:460px;} }
+  .hero-photo::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(255,253,244,0) 0%, rgba(250,246,234,.35) 55%, var(--cream) 96%);
+  }
+  .hero-inner{
+    max-width:760px;margin:0 auto;
+    padding:36px 30px 44px;
+    position:relative;z-index:3;
+    text-align:center;
+    margin-top:-120px;
+    background:rgba(255,253,246,.92);
+    border:2px dashed rgba(63,90,58,.3);
+    border-radius:26px;
+    box-shadow:0 18px 40px rgba(63,58,40,.14);
+  }
+  @media(max-width:700px){ .hero-inner{margin-top:-60px;padding:28px 20px 34px;} }
+  .hero .tagline{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--sage-bg);
+    border:1px solid rgba(63,90,58,.2);
+    padding:7px 18px;border-radius:999px;
+    font-size:.83rem;color:var(--moss);margin-bottom:22px;font-weight:700;
+  }
+  .hero h1{
+    font-size:2.1rem;
+    color:var(--moss-deep);
+    margin:0 0 10px;
+    line-height:1.55;
+    letter-spacing:.02em;
+    font-weight:700;
+  }
+  .hero h1 small{
+    display:block;font-size:1.15rem;font-weight:500;color:var(--terracotta-deep);margin-top:8px;
+    font-family:"Zen Maru Gothic",sans-serif;
+  }
+  .hero p.sub{
+    font-size:1rem;color:var(--text-soft);margin:18px 0 32px;
+  }
+  .hero .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:14px 32px;border-radius:999px;
+    text-decoration:none;font-weight:700;font-size:.94rem;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--terracotta);color:#fff;box-shadow:0 10px 20px rgba(201,120,74,.32);}
+  .btn-outline{background:var(--paper);color:var(--moss);border:1.5px solid var(--moss);}
+
+  /* ---------- SECTION DIVIDERS ---------- */
+  .divider{display:block;width:100%;height:64px;margin:-1px 0;}
+
+  /* ---------- WHAT IS ---------- */
+  .philosophy{background:var(--cream);}
+  .pasture-banner{
+    width:100%;border-radius:22px;overflow:hidden;margin-bottom:52px;
+    box-shadow:0 14px 30px rgba(63,58,40,.16);
+    border:6px solid var(--paper);
+    outline:1px solid var(--line);
+    transform:rotate(-.6deg);
+  }
+  .pasture-banner img{width:100%;display:block;}
+  .philosophy-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;
+  }
+  @media(max-width:800px){.philosophy-grid{grid-template-columns:1fr;}}
+  .quote-block{
+    font-size:1.12rem;color:var(--moss-deep);
+    border-left:4px solid var(--terracotta);
+    padding-left:22px;
+    margin:0 0 22px;
+    font-family:"Kaisei Decol",serif;
+  }
+  .quote-block strong{color:var(--terracotta-deep);}
+  .farmD-card{
+    background:var(--paper);border:1px dashed var(--moss-soft);border-radius:var(--radius);
+    padding:30px;box-shadow:0 10px 24px rgba(63,58,40,.07);
+    position:relative;
+  }
+  .farmD-card::before{
+    content:"🍀";position:absolute;top:-16px;left:26px;font-size:1.4rem;
+    background:var(--paper);width:34px;height:34px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;border:1px dashed var(--moss-soft);
+  }
+  .farmD-card h3{color:var(--moss);margin-top:6px;}
+  .journey-diagram{
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    flex-wrap:wrap;margin-top:46px;background:var(--paper);border:1px solid var(--line);
+    border-radius:var(--radius);padding:34px 26px;box-shadow:0 10px 24px rgba(63,58,40,.06);
+  }
+  .journey-diagram .node{
+    text-align:center;font-size:.9rem;color:var(--text-soft);
+  }
+  .journey-diagram .node .circle{
+    width:92px;height:92px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--sage-bg);color:var(--moss);font-weight:700;font-size:.98rem;
+    margin:0 auto 10px;border:2px solid var(--moss-soft);
+  }
+  .journey-diagram .arrow{font-size:1.6rem;color:var(--terracotta);}
+  .journey-note{
+    text-align:center;color:var(--text-soft);font-size:.9rem;margin-top:18px;
+  }
+
+  /* ---------- PURPOSE ---------- */
+  .purpose{
+    background:var(--moss-deep);color:#fff;
+    background-image:radial-gradient(circle at 12% 15%, rgba(255,255,255,.07), transparent 40%),
+                      radial-gradient(circle at 88% 85%, rgba(255,255,255,.06), transparent 45%);
+  }
+  .purpose .section-title, .purpose .eyebrow{color:#fdf3e3;}
+  .purpose .eyebrow::before,.purpose .eyebrow::after{background:#fdf3e3;}
+  .purpose .section-lead{color:rgba(255,255,255,.78);}
+  .purpose-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:26px;
+  }
+  @media(max-width:700px){.purpose-grid{grid-template-columns:1fr;}}
+  .purpose-item{
+    background:rgba(255,255,255,.07);
+    border:1px dashed rgba(255,255,255,.3);
+    border-radius:var(--radius);
+    padding:26px 28px;
+  }
+  .purpose-item h4{margin:0 0 8px;color:#f3d9a8;font-size:1rem;font-family:"Kaisei Decol",serif;}
+  .purpose-item p{margin:0;color:rgba(255,255,255,.88);font-size:.92rem;}
+
+  /* ---------- GOALS (levels) ---------- */
+  .goals{background:var(--sky-bg);}
+  .goal-tabs{
+    display:flex;justify-content:center;gap:10px;margin-bottom:34px;flex-wrap:wrap;
+  }
+  .goal-tab{
+    padding:10px 22px;border-radius:999px;border:1.5px solid var(--moss);
+    background:var(--paper);color:var(--moss);font-weight:700;font-size:.86rem;cursor:pointer;
+    font-family:"Zen Maru Gothic",sans-serif;
+  }
+  .goal-tab.active{background:var(--moss);color:#fff;}
+  .goal-panel{display:none;background:var(--paper);border-radius:var(--radius);padding:34px 36px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(63,58,40,.06);}
+  .goal-panel.active{display:block;}
+  .goal-panel h3{color:var(--moss);margin-top:0;font-size:1.1rem;}
+  .goal-panel .headline{
+    display:inline-block;background:var(--sage-bg);color:var(--moss);
+    padding:6px 16px;border-radius:999px;font-size:.85rem;font-weight:700;margin-bottom:18px;
+  }
+  .goal-panel ul{margin:0;padding-left:1.2em;color:var(--text-soft);font-size:.94rem;}
+  .goal-panel li{margin-bottom:8px;}
+
+  /* ---------- FLOW ---------- */
+  .flow{background:var(--cream);}
+  .flow-timeline{
+    display:flex;flex-direction:column;gap:0;max-width:760px;margin:0 auto;
+  }
+  .flow-step{
+    display:grid;grid-template-columns:140px 1fr;gap:22px;position:relative;padding-bottom:38px;
+  }
+  .flow-step:last-child{padding-bottom:0;}
+  .flow-step .tag{
+    text-align:right;font-weight:700;color:var(--moss);font-size:.88rem;padding-top:8px;
+  }
+  .flow-step .content{
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 24px;
+    position:relative;box-shadow:0 6px 16px rgba(63,58,40,.05);
+  }
+  .flow-step .content h4{margin:0 0 8px;color:var(--moss-deep);font-size:1rem;}
+  .flow-step .content p{margin:0;color:var(--text-soft);font-size:.9rem;}
+  .flow-step:not(:last-child) .content::after{
+    content:"";position:absolute;left:-22px;top:50%;bottom:-38px;width:0;
+    border-left:2px dashed var(--moss-soft);
+  }
+  .flow-step .dot{
+    position:absolute;left:140px;top:14px;width:14px;height:14px;border-radius:50%;
+    background:var(--terracotta);transform:translateX(10px);
+    box-shadow:0 0 0 4px var(--sage-bg);
+  }
+  @media(max-width:640px){
+    .flow-step{grid-template-columns:1fr;}
+    .flow-step .tag{text-align:left;}
+    .flow-step .dot{display:none;}
+    .flow-step .content::after{display:none;}
+  }
+
+  /* ---------- LEARNING STYLE CARDS ---------- */
+  .style-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:26px;
+  }
+  @media(max-width:700px){.style-grid{grid-template-columns:1fr;}}
+  .style-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;box-shadow:0 8px 20px rgba(63,58,40,.05);
+  }
+  .style-card:nth-child(odd){transform:rotate(-.4deg);}
+  .style-card:nth-child(even){transform:rotate(.4deg);}
+  .style-card .icon{
+    width:46px;height:46px;border-radius:12px;background:var(--sage-bg);
+    display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px;
+  }
+  .style-card h4{margin:0 0 8px;color:var(--moss-deep);font-family:"Kaisei Decol",serif;}
+  .style-card p{margin:0 0 6px;color:var(--text-soft);font-size:.92rem;}
+  .style-card ul{margin:10px 0 0;padding-left:1.1em;color:var(--text-soft);font-size:.88rem;}
+  .style-card li{margin-bottom:4px;}
+  .week-chip{
+    display:inline-block;background:var(--terracotta);color:#fff;font-size:.72rem;
+    padding:2px 10px;border-radius:999px;margin-right:6px;margin-bottom:6px;font-weight:700;
+  }
+
+  /* ---------- OVERVIEW / PRICING ---------- */
+  .overview{background:var(--moss-deep);color:#fff;}
+  .overview .section-title{color:#fff;}
+  .overview .eyebrow{color:#f3d9a8;}
+  .overview .eyebrow::before,.overview .eyebrow::after{background:#f3d9a8;}
+  .overview .section-lead{color:rgba(255,255,255,.78);}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+  @media(max-width:800px){.info-grid{grid-template-columns:1fr;}}
+  .info-card{
+    background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.3);
+    border-radius:var(--radius);padding:30px;
+  }
+  .info-card h3{margin-top:0;color:#f3d9a8;font-size:1.05rem;font-family:"Kaisei Decol",serif;}
+  table.spec{width:100%;border-collapse:collapse;font-size:.92rem;}
+  table.spec th, table.spec td{
+    text-align:left;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.15);
+    vertical-align:top;
+  }
+  table.spec th{width:34%;color:rgba(255,255,255,.65);font-weight:600;}
+  .price-table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:4px;}
+  .price-table th,.price-table td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.15);text-align:left;}
+  .price-table th{color:rgba(255,255,255,.65);font-weight:600;}
+  .price-table td.amount{font-weight:700;color:#f3d9a8;text-align:right;}
+  .note-box{
+    margin-top:16px;font-size:.82rem;color:rgba(255,255,255,.72);
+    background:rgba(255,255,255,.05);border-radius:10px;padding:14px 16px;
+  }
+  .pending-badge{
+    display:inline-block;background:var(--terracotta);color:#fff;font-size:.78rem;font-weight:700;
+    padding:4px 14px;border-radius:999px;margin-bottom:6px;
+  }
+
+  /* ---------- WHO ---------- */
+  .who{background:var(--sage-bg);}
+  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:800px){.who-grid{grid-template-columns:1fr;}}
+  .who-card{
+    background:var(--paper);border-radius:var(--radius);padding:26px;text-align:center;
+    border:1px solid var(--line);
+  }
+  .who-card .emoji{font-size:1.8rem;margin-bottom:10px;}
+  .who-card h4{margin:0 0 8px;color:var(--moss-deep);font-size:.98rem;font-family:"Kaisei Decol",serif;}
+  .who-card p{margin:0;font-size:.86rem;color:var(--text-soft);}
+
+  /* ---------- INSTRUCTOR ---------- */
+  .instructor{background:var(--cream);}
+  .instructor-card{
+    max-width:680px;margin:0 auto;background:var(--paper);border:1px dashed var(--moss-soft);
+    border-radius:var(--radius);padding:34px 38px;display:flex;gap:24px;align-items:center;
+    box-shadow:0 10px 24px rgba(63,58,40,.06);
+  }
+  @media(max-width:560px){.instructor-card{flex-direction:column;text-align:center;}}
+  .instructor-card .avatar{
+    width:84px;height:84px;border-radius:50%;background:var(--sage-bg);
+    display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;color:var(--moss);
+  }
+  .instructor-card h3{margin:0 0 4px;color:var(--moss-deep);}
+  .instructor-card p{margin:0;color:var(--text-soft);font-size:.9rem;}
+
+  /* ---------- CTA ---------- */
+  .cta-section{
+    position:relative;
+    background-image:url("assets/pasture.jpg");
+    background-size:cover;background-position:center;
+    text-align:center;
+  }
+  .cta-section::before{
+    content:"";position:absolute;inset:0;background:rgba(250,246,234,.82);
+  }
+  .cta-section .wrap{position:relative;z-index:2;}
+  .cta-box{
+    max-width:620px;margin:0 auto;background:var(--paper);border-radius:24px;
+    padding:48px 40px;border:2px dashed rgba(63,90,58,.35);box-shadow:0 16px 34px rgba(63,58,40,.14);
+  }
+  .cta-box h2{color:var(--moss-deep);margin-top:0;}
+  .cta-box p{color:var(--text-soft);}
+  .contact-line{margin-top:22px;font-size:.9rem;color:var(--text-soft);}
+  .contact-line a{color:var(--moss-deep);font-weight:700;text-decoration:underline;}
+
+  footer{
+    background:var(--moss-deep);color:rgba(255,255,255,.75);text-align:center;
+    padding:34px 24px;font-size:.82rem;
+  }
+  footer strong{color:#fff;font-family:"Kaisei Decol",serif;font-size:1rem;}
+  footer .foot-badge{
+    width:46px;height:46px;border-radius:50%;overflow:hidden;margin:0 auto 12px;
+    border:2px solid rgba(255,255,255,.4);
+  }
+  footer .foot-badge img{width:100%;height:100%;object-fit:cover;}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="logo"><span class="badge"><img src="assets/logo.jpg" alt="ふぁ〜むD"></span> ふぁ〜むD研修</div>
+    <ul>
+      <li><a class="navlink" href="#about">ふぁ〜むDとは</a></li>
+      <li><a class="navlink" href="#goals">到達目標</a></li>
+      <li><a class="navlink" href="#flow">研修の流れ</a></li>
+      <li><a class="navlink" href="#style">学びのスタイル</a></li>
+      <li><a class="navlink" href="#overview">開催概要</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">お問い合わせ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-photo"></div>
+  <div class="hero-inner">
+    <span class="tagline">📖 学ぶ場所は、もっと広くて自由でいい。</span>
+    <h1>臨床薬剤師研修プログラム
+      <small>（ふぁ〜むD研修）</small>
+    </h1>
+    <p class="sub">実践的な処方提案と EBM を深く学ぶ、4週間の学びの旅。<br>
+      米国 PharmD プログラムの臨床薬学教育のエッセンスを取り入れたオンライン研修です。</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contact">お問い合わせ・参加希望</a>
+      <a class="btn btn-outline" href="#about">研修内容を見る ↓</a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT / PHILOSOPHY -->
+<section id="about" class="philosophy">
+  <div class="wrap">
+    <span class="eyebrow">ABOUT</span>
+    <h2 class="section-title">ふぁ〜むD とは</h2>
+    <p class="section-lead">牧場のように、広くて、風通しがよくて、それぞれが自分のペースで考え、学べる場所。</p>
+
+    <div class="pasture-banner"><img src="assets/pasture.jpg" alt="北海道の開けた牧場のイメージ"></div>
+
+    <div class="philosophy-grid">
+      <div>
+        <p class="quote-block">
+          高いゴールを見据えながら、のびのびと一緒に学び、少しずつ前に進んでいく。<br>
+          <strong>それが、ふぁ〜むD研修です。</strong>
+        </p>
+        <p style="color:var(--text-soft);">
+          「ふぁ〜むD研修」は、思考のプロセスを学ぶ旅です。米国 PharmD プログラムにおける臨床薬学教育のエッセンスを取り入れ、
+          処方提案や EBM（根拠に基づく医療）を体系的に学ぶ「4週間の臨床薬剤師研修」として設計されています。
+          大切にしているのは、知識そのものよりも <strong style="color:var(--moss-deep);">思考・判断・行動</strong> のプロセス。
+          症例にどうアプローチし、どう考え、どう判断するか。臨床現場で再現性の高い思考のプロセスを学び、
+          主体的に臨床判断に関わり、次のアクションを自ら考える力を育みます。
+        </p>
+      </div>
+      <div class="farmD-card">
+        <h3>薬剤師の寺子屋</h3>
+        <p style="color:var(--text-soft);font-size:.94rem;">
+          広くて、風通しがよくて、それぞれが自分のペースで考え、学べる場所。<br>
+          高いゴールを見据えながら、のびのびと一緒に学び、少しずつ前に進んでいく。
+        </p>
+        <p style="color:var(--text-soft);font-size:.94rem;margin-bottom:0;">
+          学年や薬剤師歴の垣根なく、それぞれのペースで学び合える場所。<br>
+          知識やスキルだけでなく、<strong style="color:var(--moss-deep);">在り方・姿勢・ビジョン</strong>も共有します。
+        </p>
+      </div>
+    </div>
+
+    <div class="journey-diagram">
+      <div class="node"><div class="circle">知識</div>Knowledge</div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="circle">思考<br>判断</div>Thinking</div>
+      <div class="arrow">→</div>
+      <div class="node"><div class="circle">行動</div>Action</div>
+    </div>
+    <p class="journey-note">症例にどうアプローチし、どう考え、どう判断するか。臨床への再現性の高い思考のプロセスを学びます。</p>
+  </div>
+</section>
+
+<!-- PURPOSE -->
+<section class="purpose">
+  <div class="wrap">
+    <span class="eyebrow">PURPOSE</span>
+    <h2 class="section-title">プログラムの目的とゴール</h2>
+    <p class="section-lead">単なる知識のインプットではなく、「考え方」を身につけることを目指します。</p>
+    <div class="purpose-grid">
+      <div class="purpose-item">
+        <h4>🎯 実践的なスキルの習得</h4>
+        <p>米国の PharmD プログラムにおける臨床薬学教育のエッセンスを取り入れ、実践的なスキルを身につけるための学びの場を提供します。</p>
+      </div>
+      <div class="purpose-item">
+        <h4>💊 自信を持てる処方提案へ</h4>
+        <p>症例検討を通じて、薬剤師として自信を持って処方提案を行い、患者と深く関わるために必要なスキルを習得するプロセスを学びます。</p>
+      </div>
+      <div class="purpose-item">
+        <h4>🤝 立場を越えたつながり</h4>
+        <p>病院・薬局・大学教員など、さまざまな立場の参加者が集い、今後の薬剤師臨床教育について意見交換・情報共有を行う場となります。</p>
+      </div>
+      <div class="purpose-item">
+        <h4>🌱 プロセスを徹底的に習得</h4>
+        <p>答えではなく、アプローチ方法（プロセス）を重視。1つの症例を4週間かけてじっくり学ぶ形式で、症例へのアプローチ方法を身につけます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS BY LEVEL -->
+<section id="goals" class="goals">
+  <div class="wrap">
+    <span class="eyebrow">GOALS</span>
+    <h2 class="section-title">到達目標</h2>
+    <p class="section-lead">学生から教育者まで、それぞれの立場に応じたゴールを設定しています。</p>
+
+    <div class="goal-tabs">
+      <button class="goal-tab active" data-target="goal-1">学生〜若手</button>
+      <button class="goal-tab" data-target="goal-2">中堅</button>
+      <button class="goal-tab" data-target="goal-3">熟練・教育者</button>
+    </div>
+
+    <div id="goal-1" class="goal-panel active">
+      <span class="headline">「できる／できない」ではなく、「どこを伸ばすか」が見えるようになる</span>
+      <h3>学生〜若手のゴール</h3>
+      <ul>
+        <li>症例検討の基本的なプロセスを知る</li>
+        <li>何に着目して考えるのか、思考のクセを知る</li>
+        <li>必要なスキル（知識・情報収集・考え方）を知る</li>
+        <li>自分に合った勉強法を知る</li>
+        <li>他の参加者の考え方を知り、視野を広げる</li>
+        <li>今の自分の立ち位置を把握する</li>
+        <li>自分の目標を設定し、今後の学習プランを立てる</li>
+      </ul>
+    </div>
+
+    <div id="goal-2" class="goal-panel">
+      <span class="headline">「自分の成長」と「教える側への入り口」の両方を意識する</span>
+      <h3>中堅のゴール</h3>
+      <ul>
+        <li>症例へのアプローチを整理・言語化する</li>
+        <li>これまでの経験を振り返り、考え方を整理する</li>
+        <li>効率的にステップアップするための方法・考え方を知る</li>
+        <li>自分の強み・弱みを客観的に見直す</li>
+        <li>後輩・若手をどうサポートするかのヒントを得る</li>
+        <li>自分の目標を設定し、次の段階に向けたプランを立てる</li>
+      </ul>
+    </div>
+
+    <div id="goal-3" class="goal-panel">
+      <span class="headline">学習者の思考過程を可視化し、教育をデザインする</span>
+      <h3>熟練・教育者のゴール</h3>
+      <ul>
+        <li>学習者がどこで・なぜ躓くのかを把握する</li>
+        <li>学習者の思考過程を可視化し、適切な介入方法を考える</li>
+        <li>モチベーションを維持するための仕組みを考える</li>
+        <li>教育プログラムの設計・改善のためのヒントを得る</li>
+        <li>自らの教育の質を客観的に見直す機会を得る</li>
+        <li>他施設とのコラボレーションや情報交換</li>
+        <li>自施設の実践に加え、施設間連携や共同研究に着手する</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow" class="flow">
+  <div class="wrap">
+    <span class="eyebrow">FLOW</span>
+    <h2 class="section-title">研修の流れ</h2>
+    <p class="section-lead">研修前の事前課題から、当日の講義・グループディスカッション、そして次の課題へ。1週間のサイクルで学びを積み重ねます。</p>
+
+    <div class="flow-timeline">
+      <div class="flow-step">
+        <div class="tag">研修前</div>
+        <div class="dot"></div>
+        <div class="content">
+          <h4>事前症例課題に取り組む</h4>
+          <p>参加者は事前に配布される症例課題に取り組み、あらかじめ課題を提出します。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="tag">研修当日①</div>
+        <div class="dot"></div>
+        <div class="content">
+          <h4>講義：症例課題へのアプローチ方法／質問への回答</h4>
+          <p>一方通行の講義ではなく、皆さんに回答してもらいながら対話的に進めます。できるだけ多くの質問に解説し、時間内に扱いきれなかった質問は Slack でフォローします。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="tag">研修当日②</div>
+        <div class="dot"></div>
+        <div class="content">
+          <h4>グループディスカッション（20分）</h4>
+          <p>「今日学んだ内容を、今後どのように自己学習につなげるか？」を 4〜5名の小グループで話し合います。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="tag">研修当日③</div>
+        <div class="dot"></div>
+        <div class="content">
+          <h4>全体まとめ・学習のヒント</h4>
+          <p>その回の学びを全体で振り返り、次の学習につながるヒントを共有します。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="tag">研修後</div>
+        <div class="dot"></div>
+        <div class="content">
+          <h4>ふりかえりの提出 → 次の課題へ</h4>
+          <p>10分程度でその日のふりかえりを記入・提出。毎週課題がありますが、無理のない範囲で取り組んでいただけます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING STYLE -->
+<section id="style" class="philosophy">
+  <div class="wrap">
+    <span class="eyebrow">HOW WE LEARN</span>
+    <h2 class="section-title">学びを深める4つの仕組み</h2>
+    <p class="section-lead">講義・小グループ・チャット・ふりかえり。対話と言語化を通じて、学びを「自分のもの」にしていきます。</p>
+
+    <div class="style-grid">
+      <div class="style-card">
+        <div class="icon">🗣️</div>
+        <h4>講義の進め方</h4>
+        <p>取り組んだ課題へのアプローチの仕方を解説。一方通行ではなく対話的に進めます。臨床判断とは、一人ひとりと向き合い、患者さんの生活やアウトカムにコミットすること。そのために必要なスキルや姿勢を具体的にお伝えします。</p>
+        <ul>
+          <li><strong>Chat：</strong>チャットで回答しながら進行</li>
+          <li><strong>Q&A：</strong>課題の質問にできるだけ回答</li>
+          <li><strong>Speak Up：</strong>疑問や気づきを遠慮なく発言</li>
+        </ul>
+      </div>
+
+      <div class="style-card">
+        <div class="icon">👥</div>
+        <h4>SGD（小グループディスカッション）</h4>
+        <p>4〜5名の小グループで、それぞれの考えや悩みを率直に話し合います。</p>
+        <div style="margin-top:12px;">
+          <span class="week-chip">Week 1・2</span>自分に合った学習方法をみつける<br>
+          <span class="week-chip">Week 3</span>症例検討（Deep Dive）<br>
+          <span class="week-chip">Week 4</span>Next Action
+        </div>
+      </div>
+
+      <div class="style-card">
+        <div class="icon">💬</div>
+        <h4>Slack での学びの継続</h4>
+        <p>研修の2時間はあっという間。講義や SGD で言葉にできなかった疑問や悩みを拾い集め、会話を続ける場所が Slack です。</p>
+        <ul>
+          <li><strong>質問箱：</strong>全員に投げかけたい疑問はここへ</li>
+          <li><strong>欠席しても大丈夫：</strong>課題や SGD の声も整理して共有し、会話を継続</li>
+        </ul>
+      </div>
+
+      <div class="style-card">
+        <div class="icon">📓</div>
+        <h4>ふりかえり（Reflection）</h4>
+        <p>感じたこと・見えてきたこと・わからなくなったことを言語化することで、学びが「自分のもの」になります（Reflective Learning）。他の参加者の感じ方を知ることで、新たな気づきも得られます。</p>
+        <ul>
+          <li>なるほど！と思ったポイント</li>
+          <li>やってみよう！と思ったポイント</li>
+          <li>やり方がまだわからないポイント</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS THIS FOR -->
+<section class="who">
+  <div class="wrap">
+    <span class="eyebrow">FOR WHOM</span>
+    <h2 class="section-title">対象者</h2>
+    <p class="section-lead">
+      処方提案や EBM に関する体系的なトレーニングを受ける機会がこれまで少なかった方、
+      今後、臨床教育プログラムの構築を検討している教育担当者にも適した内容です。
+    </p>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="emoji">🎓</div>
+        <h4>学生・若手薬剤師</h4>
+        <p>症例検討の基本プロセスや、自分に合った学び方を知りたい方</p>
+      </div>
+      <div class="who-card">
+        <div class="emoji">💊</div>
+        <h4>中堅薬剤師</h4>
+        <p>自分の経験を整理し、後輩の指導にも活かしていきたい方</p>
+      </div>
+      <div class="who-card">
+        <div class="emoji">🏥</div>
+        <h4>教育担当者・管理者</h4>
+        <p>院内・薬局内の臨床教育プログラムの構築を検討している方</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTRUCTOR -->
+<section class="instructor">
+  <div class="wrap">
+    <span class="eyebrow">INSTRUCTOR</span>
+    <h2 class="section-title">講師紹介</h2>
+    <div class="instructor-card">
+      <div class="avatar">👩‍🏫</div>
+      <div>
+        <h3>小崎 彩 先生</h3>
+        <p>カリフォルニア大学アーバイン校 薬学部 アシスタントプロフェッサー</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW / PRICE -->
+<section id="overview" class="overview">
+  <div class="wrap">
+    <span class="eyebrow">OVERVIEW</span>
+    <h2 class="section-title">開催概要</h2>
+    <p class="section-lead">次回開催の日程が決定しました。皆さまのご参加をお待ちしています。</p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="pending-badge">2027年 次回開催決定</span>
+        <h3>日程・開催形式</h3>
+        <table class="spec">
+          <tr><th>日程</th><td>2027年2月14日・21日・28日・3月14日（いずれも日曜日・全4回）</td></tr>
+          <tr><th>時間</th><td>10:00 〜 12:30</td></tr>
+          <tr><th>形式</th><td>オンライン（講義とディスカッション）</td></tr>
+          <tr><th>補足</th><td>毎回終了後に自由参加の放課後トーク（30分）を予定。欠席の場合も課題提出等で参加可能（内容は後日共有）</td></tr>
+        </table>
+        <div class="note-box">お申込み方法・締切等の詳細は決定次第、本ページおよびメールでご案内します。</div>
+      </div>
+
+      <div class="info-card">
+        <h3>研修費（全4回分・税込）</h3>
+        <table class="price-table">
+          <tr><th>個人参加</th><td class="amount">20,000円</td></tr>
+          <tr><th>友達グループ参加（2名以上）</th><td class="amount">17,000円／名</td></tr>
+          <tr><th>施設グループ参加（2名以上）</th><td class="amount">17,000円／名</td></tr>
+          <tr><th>レジデント</th><td class="amount">15,000円</td></tr>
+        </table>
+        <div class="note-box">
+          <strong>グループ参加について：</strong>2名以上（同一施設でなくても可）でのご参加は割引になります。周囲の方とお声がけの上、一緒にご参加いただくのがおすすめです。<br><br>
+          <strong>施設参加について：</strong>病院・薬局等の施設が研修費を負担してご参加いただく形式です。教育担当者・管理者の先生方の参加費は 10,000円 を予定しています。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="wrap">
+    <div class="cta-box">
+      <span class="eyebrow">JOIN US</span>
+      <h2>さあ、出発しましょう</h2>
+      <p>高いゴールを見据えながら、のびのびと一緒に学び、少しずつ前に進んでいく。<br>それが、ふぁ〜むD研修です。</p>
+      <a class="btn btn-primary" href="mailto:afozaki@uci.edu?subject=ふぁ〜むD研修について">お問い合わせ・参加希望はこちら</a>
+      <p class="contact-line">ご参加をご検討の方、施設としての参加をご希望の方も、お気軽にご連絡ください。<br>
+        メール：<a href="mailto:afozaki@uci.edu">afozaki@uci.edu</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-badge"><img src="assets/logo.jpg" alt="ふぁ〜むD"></div>
+  <p><strong>臨床薬剤師研修プログラム（ふぁ〜むD研修）</strong></p>
+  <p>学ぶ場所は、もっと広くて自由でいい。</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.goal-tab').forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      document.querySelectorAll('.goal-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.goal-panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
